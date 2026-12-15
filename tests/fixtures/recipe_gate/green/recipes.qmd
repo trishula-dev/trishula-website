@@ -60,7 +60,7 @@ The leg times the effect.
 
 ### See also
 
-- [spec §11.3](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#113-cel-as-the-developer-facing-dsl).
+- [11.3 CEL as the developer-facing DSL](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#113-cel-as-the-developer-facing-dsl).
 
 ### Provenance
 

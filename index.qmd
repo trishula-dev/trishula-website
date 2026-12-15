@@ -27,7 +27,7 @@ The install is three workloads, driven by Helm and `kubectl apply`:
 **What it stops:**
 
 - credential stuffing: auth-failure ratios + JA4 spread → scored bans.
-- request smuggling: strict normalization + the differential corpus ([11.8](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#118-crs-differential-parity-gate)).
+- request smuggling: strict normalization + the differential corpus ([11.8 CRS differential parity gate](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#118-crs-differential-parity-gate)).
 - slowloris and connection starvation: kernel flow counters; per-request WAFs cannot see them.
 - DoS on expensive AI endpoints: per-route rate ladders + ban escalation.
 - prompt-injection payload abuse: the ML scorer cascade + the async judge.
@@ -65,7 +65,7 @@ Negative signatures alone cannot carry this load: the good-traffic risk is high,
 The design has two planes and one control plane. The kernel plane answers the cheap decisions. The userspace plane runs the deep checks. The operator compiles policy into both planes.
 
 - **Shield** (DaemonSet, XDP/TC): ACL, verdict cache and ban table, enforced where the packet arrives; fail-open by default.
-- **Engine** (Deployment): the detection ladder S0–S7 ([2.3](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#23-d3--detection-depth-more-than-negative-signatures)). The stages in walk order: kernel verdict hits; the Vectorscan hot subset; OWASP CRS via embedded Coraza. Then: CEL rules under cost budgets; OpenAPI positive security; bot fingerprints and behaviour. Last: rate limits with kernel-enforced bans; the ML scorer.
+- **Engine** (Deployment): the detection ladder S0–S7 ([2.3 D3 — Detection depth: more than negative signatures](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#23-d3--detection-depth-more-than-negative-signatures)). The stages in walk order: kernel verdict hits; the Vectorscan hot subset; OWASP CRS via embedded Coraza. Then: CEL rules under cost budgets; OpenAPI positive security; bot fingerprints and behaviour. Last: rate limits with kernel-enforced bans; the ML scorer.
 - **Operator** (Deployment): compiles `WAFPolicy`/`BanPolicy` CRs into engine bundles and pre-seeds the shield maps. Rollback is a CRD-recorded re-pin.
 
 Each verdict is a correlated OpenTelemetry record (`trishula.verdict.v2`). Dashboards ship in-repo.
@@ -73,9 +73,9 @@ Each verdict is a correlated OpenTelemetry record (`trishula.verdict.v2`). Dashb
 ### The packet path, end to end
 
 Five views follow one request from the wire to the app pool and back. The views: [the kernel plane](#fig-kernel), [the gateway and the engine node](#fig-gateway), [the ladder](#fig-ladder), [the verdicts](#fig-verdicts) and [the state returns](#fig-state).
-The canonical records: the [request lifecycle](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#83-request-lifecycle),
-the [ladder semantics](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#23-d3--detection-depth-more-than-negative-signatures), the [two-plane principle](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#91-the-two-plane-principle), the
-[ban algorithm](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#133-the-ban-algorithm-scoredwindowban-v1-specified) and the [telemetry contract](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#15-opentelemetry-observability).
+The canonical records: the [8.3 Request lifecycle](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#83-request-lifecycle), the [2.3 D3 — Detection depth: more than negative signatures](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#23-d3--detection-depth-more-than-negative-signatures).
+The other records: the [9.1 The two-plane principle](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#91-the-two-plane-principle), the [13.3 The ban algorithm: ScoredWindowBan v1 (specified)](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#133-the-ban-algorithm-scoredwindowban-v1-specified).
+The telemetry contract: the [15. OpenTelemetry Observability](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#15-opentelemetry-observability).
 
 1. The client sends TCP. XDP at the NIC reads the IP allow/deny list and the flood state ([the kernel plane](#fig-kernel)).
 2. The ban table drops repeat offenders at line rate, about 1 µs per packet. The verdict cache answers known flows without engine work.
@@ -133,7 +133,7 @@ flowchart LR
 | S6 | rate windows | per-route counters; breaches + ban events | the kernel counters |
 | S7 | ML scorer | the local ONNX score + the async judge | `MLModel` bundle |
 
-The first decisive verdict short-circuits the walk; the action order: block, challenge, log, pass ([2.3](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#23-d3--detection-depth-more-than-negative-signatures)). Most requests pass at the kernel or matcher stage. [The verdicts](#fig-verdicts) carry the outcomes.
+The first decisive verdict short-circuits the walk. The action order: block, challenge, log, pass ([2.3 D3 — Detection depth: more than negative signatures](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#23-d3--detection-depth-more-than-negative-signatures)). Most requests pass at the kernel or matcher stage. [The verdicts](#fig-verdicts) carry the outcomes.
 
 :::
 
@@ -215,7 +215,7 @@ flowchart TB
 - **Node requirements:** kernel 5.8+; the shield is CO-RE and verifier-checked in CI.
 - **Telemetry:** every verdict is one OTLP span + metric + log on `trishula.verdict.v2`; dashboards ship in-repo.
 
-**Detection ladder** ([2.3](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#23-d3--detection-depth-more-than-negative-signatures); short-circuit on the first decisive verdict). The stages: S0 kernel hits (bans + cached verdicts) → S1 Vectorscan hot subset → S2 CRS via embedded Coraza. Later: S3 CEL rules → S4 OpenAPI positive security → S5 bot evidence. Last: S6 rate windows + ban events → S7 ML scorer (local ONNX + async judge).
+**Detection ladder** ([2.3 D3 — Detection depth: more than negative signatures](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#23-d3--detection-depth-more-than-negative-signatures); short-circuit on the first decisive verdict). The stages: S0 kernel hits (bans + cached verdicts) → S1 Vectorscan hot subset → S2 CRS via embedded Coraza. Later: S3 CEL rules → S4 OpenAPI positive security → S5 bot evidence. Last: S6 rate windows + ban events → S7 ML scorer (local ONNX + async judge).
 ScoredWindowBan turns repeated abuse into kernel-enforced temporary bans. The bans carry evidence records. Prefix escalation stays off by default.
 
 ## Design rationale
@@ -278,7 +278,7 @@ Work is tracked on the [Trishula — Roadmap board](https://github.com/orgs/tris
 | **2026.01-rc3** | [TR-27](https://github.com/trishula-dev/trishula/issues/27)–[TR-36](https://github.com/trishula-dev/trishula/issues/36): academy, HTTP/3 + PQ posture (evaluation only), behavioural DoS, DPU, multi-arch, residue gate, composition watch |
 | **2026.01 (GA)** ([release](https://github.com/trishula-dev/trishula/releases/tag/2026.01)) | [TR-194](https://github.com/trishula-dev/trishula/issues/236)–[TR-203](https://github.com/trishula-dev/trishula/issues/264): the TLS-termination lane — the QUIC kernel abuse class ([PR](https://github.com/trishula-dev/trishula/pull/271)), the QUIC-ingress lab ([PR](https://github.com/trishula-dev/trishula/pull/273)), the inline H3 listener ([PR](https://github.com/trishula-dev/trishula/pull/272)), the X25519MLKEM768 profile ([PR](https://github.com/trishula-dev/trishula/pull/270)), the JA4/PQC corpus ([PR](https://github.com/trishula-dev/trishula/pull/268)); the stage stamps (PRs [#245](https://github.com/trishula-dev/trishula/pull/245), [#274](https://github.com/trishula-dev/trishula/pull/274)); the JWT stage ([PR #269](https://github.com/trishula-dev/trishula/pull/269)); the protocol conformance rejects ([PR #267](https://github.com/trishula-dev/trishula/pull/267)); the manual ban rule ([PR #248](https://github.com/trishula-dev/trishula/pull/248)); the shield DoS runner ([PR #249](https://github.com/trishula-dev/trishula/pull/249)); the DoS signature ([PR #250](https://github.com/trishula-dev/trishula/pull/250)); the consult signals ([PR #252](https://github.com/trishula-dev/trishula/pull/252)); the challenge hop (PRs [#256](https://github.com/trishula-dev/trishula/pull/256), [#258](https://github.com/trishula-dev/trishula/pull/258)) |
 | **post-GA — in progress** | [TR-205](https://github.com/trishula-dev/trishula/issues/288): the WAF adversarial test program — the harness ([PR](https://github.com/trishula-dev/trishula/pull/296)), the libinjection record ([PR](https://github.com/trishula-dev/trishula/pull/295)), the shield hook spike ([PR](https://github.com/trishula-dev/trishula/pull/297)), the per-PR gate ([PR](https://github.com/trishula-dev/trishula/pull/299)), the release suite ([PR](https://github.com/trishula-dev/trishula/pull/300)), the README ledger ([PR](https://github.com/trishula-dev/trishula/pull/301)); the release-suite rows read pending until their first release-cut run. Also: [TR-201](https://github.com/trishula-dev/trishula/issues/243) — kTLS Mode A, and [TR-202](https://github.com/trishula-dev/trishula/issues/244) — the DPU shape (both carry the 2026.03 ruling) |
-| **research** | [TR-39](https://github.com/trishula-dev/trishula/issues/51)–[TR-41](https://github.com/trishula-dev/trishula/issues/53): the socket-plane L7 fast path study (Beeline), the WAFPolicy→eBPF compiler spike, the kernel-altitude TLS posture ([§9.7](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#97-visibility-contracts-per-mode), [§9.9](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#99-socket-plane-l7-fast-path-a-tracked-evaluation-no-runtime-commitment)) |
+| **research** | [TR-39](https://github.com/trishula-dev/trishula/issues/51)–[TR-41](https://github.com/trishula-dev/trishula/issues/53): the socket-plane L7 fast path study (Beeline), the WAFPolicy→eBPF compiler spike, the kernel-altitude TLS posture ([§9.7 Visibility contracts per mode](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#97-visibility-contracts-per-mode), [§9.9 Socket-plane L7 fast path (a tracked evaluation; no runtime commitment)](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#99-socket-plane-l7-fast-path-a-tracked-evaluation-no-runtime-commitment)) |
 
 Contributions follow the [contributing guide](contributing.html). Pick an issue labelled `complexity:starter`, or any `area:*` that fits. The issue body carries the design source. Branch + PR against `trishula-dev/trishula` (MIT).
 
