@@ -12,7 +12,7 @@ This page documents that loop — the same loop that produces the evidence recor
 | Entry runner | [`just`](https://github.com/casey/just) | the task registry: `just` lists every lane; one recipe = one delegate to a script |
 | Test target | **Linux VM on the workstation** (Ubuntu 24.04, arm64) | The actual eBPF test kernel: verifier, BTF, TC/XDP attach, netns/veth harnesses |
 | Kernel toolchain | `clang -target bpf` + `bpftool` | CO-RE compile + `vmlinux.h` generation from the VM kernel's own BTF |
-| Object generation | [`bpf2go`](https://github.com/cilium/ebpf) | Generated Go bindings + per-target objects, committed — a tagged release ships byte-identical objects ([the hook inventory](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#92-hook-inventory)) |
+| Object generation | [`bpf2go`](https://github.com/cilium/ebpf) | Generated Go bindings + per-target objects, committed — a tagged release ships byte-identical objects ([9.2 Hook inventory](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#92-hook-inventory)) |
 | Loader | [`cilium/ebpf`](https://github.com/cilium/ebpf) | Load/pin/attach from Go; no C loader on the host |
 
 The VM is the test kernel: **eBPF is kernel work**. XDP/TC programs, maps, BTF and the verifier exist only on Linux. The workstation orchestrates; the VM verifies. kind (Kubernetes-in-the-VM) extends the same pattern to the cluster-level labs ([TR-06](https://github.com/trishula-dev/trishula/issues/6)).

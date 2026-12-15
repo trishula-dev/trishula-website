@@ -86,8 +86,8 @@ write stays logged; the block decision stands.
 
 ### See also
 
-- [spec 13.7](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#137-dos-response-posture-who-does-what) — the manual and the automatic paths.
-- [spec 13.3](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#133-the-ban-algorithm-scoredwindowban-v1-specified) — the scored path the record shares.
+- [13.7 DoS response posture (who does what)](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#137-dos-response-posture-who-does-what) — the manual and the automatic paths.
+- [13.3 The ban algorithm: ScoredWindowBan v1 (specified)](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#133-the-ban-algorithm-scoredwindowban-v1-specified) — the scored path the record shares.
 - [Issue #237](https://github.com/trishula-dev/trishula/issues/237) — the DoS/ban stream. [PR #248](https://github.com/trishula-dev/trishula/pull/248) — the ban surface. [PR #252](https://github.com/trishula-dev/trishula/pull/252) — the signals.
 - [Recipe 6 — the scored ban ladder.](recipes-06-ban-ladder.html)
 - [Recipe 10 — the signature the record carries.](recipes-10-dos-signature.html)

@@ -81,7 +81,7 @@ segment shape.
 
 ### See also
 
-- [spec 13.7](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#137-dos-response-posture-who-does-what) — who does what. [spec 9.3](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#93-maps-and-state) — the maps the runner reads.
+- [13.7 DoS response posture (who does what)](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#137-dos-response-posture-who-does-what) — who does what. [9.3 Maps and state](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#93-maps-and-state) — the maps the runner reads.
 - [Issue #253](https://github.com/trishula-dev/trishula/issues/253) — the in-VM acceptance receipt.
 - [PR #249](https://github.com/trishula-dev/trishula/pull/249) — the runner. [PR #250](https://github.com/trishula-dev/trishula/pull/250) — the signature on the records.
 - [Recipe 9 — the manual path for the same ban row.](recipes-09-manual-ban.html)

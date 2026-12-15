@@ -9,7 +9,7 @@ title: "Recipe 8 — Run the CRS differential and the bench harness on your own 
 ### Problem
 
 You want the full suite under the CI shape on the node you own. You want the
-verdict walls measured against the [spec 17](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#17-performance-targets--benchmark-plan)
+verdict walls measured against the [17. Performance Targets & Benchmark Plan](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#17-performance-targets--benchmark-plan)
 budgets, and the CRS posture re-checked on the same node.
 
 ### Solution
@@ -55,7 +55,7 @@ the same tree: run it again after any rule or exclusion change.
 
 ### See also
 
-- [spec 17](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#17-performance-targets--benchmark-plan) — the budgets and the benchmark plan. [spec 11.8](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#118-crs-differential-parity-gate) — the parity gate.
+- [17. Performance Targets & Benchmark Plan](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#17-performance-targets--benchmark-plan) — the budgets and the benchmark plan. [11.8 CRS differential parity gate](https://github.com/trishula-dev/trishula/blob/main/docs/spec.md#118-crs-differential-parity-gate) — the parity gate.
 - [The lab bench recipe](https://github.com/trishula-dev/trishula/blob/main/lab/README.md) — the lab surfaces.
 - [TR-24 issue #24](https://github.com/trishula-dev/trishula/issues/24) — the bench harness lane.
 - [Recipe 5 — the same parity gate with the exclusion probes.](recipes-05-crs-exclusions.html)
